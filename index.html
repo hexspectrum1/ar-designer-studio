@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AR Designer Studio | Bridal Wear, Lehengas & Sarees</title>
+<meta name="description" content="AR Designer Studio creates hand-embroidered bridal wear, lehengas and sarees. Explore the collection, try a look and book a visit or video consultation on WhatsApp.">
+<meta name="theme-color" content="#140A0C">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AR Designer Studio | Bridal Wear, Lehengas & Sarees">
+<meta property="og:description" content="Hand-embroidered bridal wear, lehengas and sarees. Book a visit or a video consultation.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/video/hero_film-poster.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lenis.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"AR Designer Studio","description":"Bridal wear, lehengas and sarees, hand-embroidered.","telephone":"+918306123809","image":"assets/img/og-image.jpg"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__ring"><img src="assets/img/logo.webp" alt="" width="200" height="200"></div>
+  <span class="loader__line"></span>
+</div>
+
+<!-- Header -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="AR Designer Studio, home">
+    <img src="assets/img/logo.webp" alt="" width="48" height="48">
+    <span><b>AR</b> Designer Studio</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#collections">Collections</a>
+    <a href="#look">Try the Look</a>
+    <a href="#designs">Lehenga Designs</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="nav__actions">
+    <button class="iconbtn" id="wishBtn" aria-label="Open wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+      <em id="wishCount">0</em>
+    </button>
+    <a class="btn btn--gold nav__cta" href="#visit" data-magnetic>Book a visit</a>
+    <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#collections"><i>01</i>Collections</a>
+    <a href="#look"><i>02</i>Try the Look</a>
+    <a href="#pick"><i>03</i>Pick your piece</a>
+    <a href="#designs"><i>04</i>Lehenga Designs</a>
+    <a href="#atelier"><i>05</i>Atelier</a>
+    <a href="#visit"><i>06</i>Book a visit</a>
+  </nav>
+  <a class="btn btn--wa" data-wa="Hello AR Designer Studio, I'd like to know more about your collection." href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
+</div>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero__ambient" aria-hidden="true"><img src="assets/video/hero_film-poster.webp" alt=""></div>
+  <div class="hero__frame" id="heroFrame">
+    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero_film-poster.webp" aria-label="An ivory and red embroidered lehenga in a palace salon, its dupatta lifting in the breeze">
+      <source src="assets/video/hero_film.webm" type="video/webm">
+      <source src="assets/video/hero_film.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero__copy">
+    <p class="eyebrow eyebrow--light">Bridal Wear · Lehengas · Sarees</p>
+    <h1 class="hero__title">
+      <span class="ln"><span>Couture,</span></span>
+      <span class="ln"><span><em>embroidered</em> by hand</span></span>
+      <span class="ln"><span>for the days you keep.</span></span>
+    </h1>
+    <p class="hero__lede">Every piece at AR Designer Studio starts with a conversation and is finished by hand, thread by thread, until it's yours.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--gold" href="#look" data-magnetic>Try the Look</a>
+      <a class="btn btn--ghost" href="#designs">See the designs</a>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#house" aria-label="Scroll to the next section"><span></span>Scroll</a>
+</section>
+
+<!-- 2. THE HOUSE -->
+<section class="house" id="house" aria-labelledby="houseTitle">
+  <div class="wrap">
+    <p class="eyebrow">The Studio</p>
+    <h2 id="houseTitle" class="statement" data-words>We don't make outfits for a season. We make the lehenga you'll be photographed in, the saree your daughter will ask for, and the bridal look your family talks about for years.</h2>
+    <div class="house__sign">
+      <img src="assets/img/logo.webp" alt="AR Designer Studio logo" width="96" height="96" loading="lazy">
+      <p>Designed in-house · Hand-finished · Made to measure</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COLLECTIONS -->
+<section class="collections" id="collections" aria-labelledby="colTitle">
+  <div class="collections__pin">
+    <div class="collections__head wrap">
+      <p class="eyebrow">Three worlds</p>
+      <h2 id="colTitle" class="h2">The <em>Collections</em></h2>
+    </div>
+    <div class="collections__track" id="colTrack">
+      <a class="col-card" href="#designs" data-filter="lehenga">
+        <figure><img src="assets/img/lehenga-champagne.webp" alt="Champagne mirror-work lehenga on a mannequin" loading="lazy"></figure>
+        <div class="col-card__txt"><i>01</i><h3>Lehengas</h3><p>Mehendi, sangeet and reception looks, from pastel florals to crystal ombré.</p><span class="link">View lehengas</span></div>
+      </a>
+      <a class="col-card" href="#designs" data-filter="bridal">
+        <figure><img src="assets/img/bridal-ivory-velvet.webp" alt="Ivory and red velvet bridal lehenga" loading="lazy"></figure>
+        <div class="col-card__txt"><i>02</i><h3>Bridal Wear</h3><p>Heirloom bridal couture with zardozi, velvet and veil-length dupattas.</p><span class="link">View bridal</span></div>
+      </a>
+      <a class="col-card" href="#designs" data-filter="saree">
+        <figure><img src="assets/img/saree-teal-zari.webp" alt="Teal georgette saree with zari border" loading="lazy"></figure>
+        <div class="col-card__txt"><i>03</i><h3>Sarees</h3><p>Banarasi, Kanjivaram, tissue and pre-draped sarees with jewelled borders.</p><span class="link">View sarees</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRY THE LOOK (story) -->
+<section class="look" id="look" aria-labelledby="lookTitle">
+  <div class="look__intro wrap">
+    <p class="eyebrow eyebrow--light">Try the Look</p>
+    <h2 id="lookTitle" class="h2">One wedding. <em>Four looks.</em></h2>
+    <p class="sub">Scroll through the ceremonies. Each look can be tried on at the studio or styled with you over a video call.</p>
+  </div>
+  <div class="look__stage">
+    <div class="look__visual" aria-hidden="true">
+      <div class="look__frames" id="lookFrames"></div>
+      <div class="look__progress" id="lookProgress"></div>
+    </div>
+    <div class="look__chapters" id="lookChapters"></div>
+  </div>
+</section>
+
+<!-- 5. PICK YOUR PIECE (swipe deck) -->
+<section class="pick" id="pick" aria-labelledby="pickTitle">
+  <div class="wrap pick__grid">
+    <div class="pick__copy">
+      <p class="eyebrow">Pick your piece</p>
+      <h2 id="pickTitle" class="h2">Swipe right on <em>the one.</em></h2>
+      <p class="sub">Drag a card right to save it to your wishlist, or left to pass. When you're done, send your shortlist to the studio on WhatsApp.</p>
+      <ul class="pick__keys">
+        <li><kbd>←</kbd> Pass</li><li><kbd>→</kbd> Save</li><li><kbd>↵</kbd> Details</li>
+      </ul>
+    </div>
+    <div class="deck-wrap">
+      <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="card deck" aria-label="Designs. Use left and right arrow keys to pass or save."></div>
+      <div class="deck__controls">
+        <button class="round" id="deckNo" aria-label="Pass on this design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="round round--info" id="deckInfo" aria-label="View details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.5v.5"/><circle cx="12" cy="12" r="9"/></svg></button>
+        <button class="round round--yes" id="deckYes" aria-label="Save this design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+      </div>
+      <p class="deck__count" id="deckCount" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LEHENGA DESIGNS (gallery) -->
+<section class="designs" id="designs" aria-labelledby="desTitle">
+  <div class="wrap">
+    <div class="designs__head">
+      <div>
+        <p class="eyebrow">The Lookbook</p>
+        <h2 id="desTitle" class="h2">Try our <em>Lehenga designs</em></h2>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter designs">
+        <button role="tab" aria-selected="true" data-f="all">All</button>
+        <button role="tab" aria-selected="false" data-f="lehenga">Lehengas</button>
+        <button role="tab" aria-selected="false" data-f="bridal">Bridal</button>
+        <button role="tab" aria-selected="false" data-f="saree">Sarees</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- 7. BRIDAL FILM -->
+<section class="film" id="film" aria-labelledby="filmTitle">
+  <div class="film__mask" id="filmMask">
+    <video class="film__video" id="filmVideo" muted loop playsinline preload="none" poster="assets/video/bridal_film-poster.webp" aria-label="A white and gold bridal lehenga with a red velvet dupatta, seen in candlelight">
+      <source data-src="assets/video/bridal_film.webm" type="video/webm">
+      <source data-src="assets/video/bridal_film.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="film__copy">
+    <p class="eyebrow eyebrow--light">For the day that matters</p>
+    <h2 id="filmTitle" class="h2">Made to be <em>remembered</em>, from every angle.</h2>
+    <a class="btn btn--gold" href="#visit" data-magnetic>Book a bridal consultation</a>
+  </div>
+</section>
+
+<!-- 8. ATELIER -->
+<section class="atelier" id="atelier" aria-labelledby="atTitle">
+  <div class="wrap">
+    <p class="eyebrow">The Atelier</p>
+    <h2 id="atTitle" class="h2">From first sketch <em>to final fitting.</em></h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<!-- 9. VISIT / BOOKING -->
+<section class="visit" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap visit__grid">
+    <div class="visit__info">
+      <p class="eyebrow eyebrow--light">Book a visit</p>
+      <h2 id="visitTitle" class="h2">Come and see it <em>in person.</em></h2>
+      <p class="sub">Tell us a little about your occasion and we'll set up a studio appointment or a video consultation. Your request goes straight to the studio on WhatsApp.</p>
+      <ul class="contact">
+        <li><span>WhatsApp &amp; call</span><a href="tel:+918306123809" id="phoneLink">+91 83061 23809</a></li>
+        <li><span>Studio</span><p id="addr"></p></li>
+        <li><span>Hours</span><p id="hours"></p></li>
+      </ul>
+      <div class="visit__btns">
+        <a class="btn btn--wa" data-wa="Hello AR Designer Studio, I'd like to book an appointment." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a>
+        <a class="btn btn--ghost" id="mapLink" href="#" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+
+    <form class="form" id="bookForm" novalidate>
+      <h3>Request an appointment</h3>
+      <div class="field">
+        <label for="fName">Your name</label>
+        <input id="fName" name="name" autocomplete="name" required maxlength="60">
+        <small class="err" aria-live="polite"></small>
+      </div>
+      <div class="field">
+        <label for="fPhone">Mobile number</label>
+        <div class="phone"><span>+91</span><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="98765 43210"></div>
+        <small class="err" aria-live="polite"></small>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fOcc">Occasion</label>
+          <select id="fOcc" name="occasion" required>
+            <option value="">Select</option>
+            <option>My wedding</option><option>Engagement / Roka</option><option>Haldi / Mehendi</option>
+            <option>Sangeet / Reception</option><option>Family wedding</option><option>Festive / Party</option>
+          </select>
+          <small class="err" aria-live="polite"></small>
+        </div>
+        <div class="field">
+          <label for="fDate">Preferred date</label>
+          <input id="fDate" name="date" type="date" required>
+          <small class="err" aria-live="polite"></small>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>Interested in</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="interest" value="Bridal wear" checked><span>Bridal wear</span></label>
+          <label><input type="checkbox" name="interest" value="Lehengas"><span>Lehengas</span></label>
+          <label><input type="checkbox" name="interest" value="Sarees"><span>Sarees</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Appointment type</legend>
+        <div class="chips">
+          <label><input type="radio" name="mode" value="Studio visit" checked><span>Studio visit</span></label>
+          <label><input type="radio" name="mode" value="Video call"><span>Video call</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="fMsg">Anything we should know? <i>(optional)</i></label>
+        <textarea id="fMsg" name="message" rows="3" maxlength="500" placeholder="Colours you love, budget range, wedding date…"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <p class="form__wish" id="formWish" hidden></p>
+      <button class="btn btn--gold btn--block" type="submit">Send request on WhatsApp</button>
+      <p class="form__note">WhatsApp opens with your request filled in. Nothing is stored on this website.</p>
+      <div class="form__done" id="formDone" hidden>
+        <h3>Request ready ✓</h3>
+        <p>WhatsApp should have opened with your message. If it didn't, <a href="#" id="formRetry" target="_blank" rel="noopener">tap here to send it</a>.</p>
+        <button type="button" class="btn btn--ghost-dark" id="formAgain">Make another request</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <img src="assets/img/logo.webp" alt="AR Designer Studio" width="120" height="120" loading="lazy">
+      <p class="foot__line">Bridal wear, lehengas &amp; sarees, made by hand and made to measure.</p>
+    </div>
+    <div class="foot__cols">
+      <div><h4>Explore</h4><a href="#collections">Collections</a><a href="#look">Try the Look</a><a href="#designs">Lehenga designs</a><a href="#atelier">Atelier</a></div>
+      <div><h4>Studio</h4><a href="#visit">Book a visit</a><a href="#" data-wa="Hello AR Designer Studio!">WhatsApp</a><a href="tel:+918306123809">Call us</a><a href="#" id="igLink" target="_blank" rel="noopener">Instagram</a></div>
+      <div><h4>Info</h4><a href="privacy.html">Privacy policy</a><a href="privacy.html#terms">Terms</a><a href="privacy.html#disclaimer">Disclaimer</a></div>
+    </div>
+    <p class="foot__legal">© <span id="year"></span> AR Designer Studio. Design concept preview. Images are illustrative and will be replaced with the studio's own pieces.</p>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" data-wa="Hello AR Designer Studio, I have a question." href="#" target="_blank" rel="noopener" aria-label="Chat with AR Designer Studio on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<!-- Detail dialog -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <button class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal__body">
+    <figure class="modal__img"><img id="mImg" alt=""></figure>
+    <div class="modal__txt">
+      <p class="eyebrow" id="mCat"></p>
+      <h3 id="mTitle"></h3>
+      <p id="mLine"></p>
+      <dl class="specs"><div><dt>Fabric</dt><dd id="mFab"></dd></div><div><dt>Work</dt><dd id="mWork"></dd></div><div><dt>Palette</dt><dd id="mPal"></dd></div><div><dt>Price</dt><dd>On request · made to measure</dd></div></dl>
+      <div class="modal__btns">
+        <a class="btn btn--wa" id="mEnq" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enquire on WhatsApp</a>
+        <button class="btn btn--ghost-dark" id="mSave">Save to wishlist</button>
+      </div>
+      <div class="modal__nav"><button id="mPrev" aria-label="Previous design">← Prev</button><button id="mNext" aria-label="Next design">Next →</button></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Wishlist drawer -->
+<dialog class="drawer" id="drawer" aria-labelledby="dTitle">
+  <div class="drawer__head"><h3 id="dTitle">Your wishlist</h3><button class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul class="drawer__list" id="dList"></ul>
+  <div class="drawer__foot">
+    <a class="btn btn--wa btn--block" id="dSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Send wishlist on WhatsApp</a>
+    <a class="btn btn--ghost-dark btn--block" href="#visit" data-close>Book a visit to try them</a>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+</svg>
+
+<script src="js/content.js"></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
