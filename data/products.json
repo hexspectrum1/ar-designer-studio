@@ -1,0 +1,401 @@
+{
+  "categories": [
+    {
+      "id": "lehenga",
+      "one": "Lehenga",
+      "many": "Lehengas"
+    },
+    {
+      "id": "bridal",
+      "one": "Bridal Wear",
+      "many": "Bridal Wear"
+    },
+    {
+      "id": "saree",
+      "one": "Saree",
+      "many": "Sarees"
+    }
+  ],
+  "products": [
+    {
+      "id": "sindoor-shringaar",
+      "name": "Sindoor Shringaar",
+      "category": "lehenga",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-ivory-red.webp"
+      ],
+      "line": "A champagne lehenga framed in sindoor red borders and a sheer red-edged dupatta.",
+      "description": "",
+      "fabric": "Silk & net",
+      "work": "Gota, sequin, resham",
+      "palette": "Champagne · Red · Gold",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "champagne-noor",
+      "name": "Champagne Noor",
+      "category": "lehenga",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-champagne.webp"
+      ],
+      "line": "Rose-gold mirror work with a cape-length dupatta.",
+      "description": "",
+      "fabric": "Net & organza",
+      "work": "Mirror, resham, sequin",
+      "palette": "Champagne · Blush",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "neelam-raat",
+      "name": "Neelam Raat",
+      "category": "bridal",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/bridal-navy-velvet.webp"
+      ],
+      "line": "Midnight navy velvet under dense zardozi, for evening vows.",
+      "description": "",
+      "fabric": "Velvet & tissue",
+      "work": "Zardozi, dabka",
+      "palette": "Navy · Antique gold",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "moti-gulabi",
+      "name": "Moti Gulabi",
+      "category": "lehenga",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-blush-pearl.webp"
+      ],
+      "line": "Blush silk sewn with pearls and silver resham florals.",
+      "description": "",
+      "fabric": "Silk & net",
+      "work": "Pearl, resham",
+      "palette": "Blush · Silver",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "sandhya",
+      "name": "Sandhya",
+      "category": "lehenga",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-ombre-crystal.webp"
+      ],
+      "line": "An ombré from saffron to plum, scattered with crystals like dusk light.",
+      "description": "",
+      "fabric": "Net",
+      "work": "Crystal, sequin, bead",
+      "palette": "Saffron · Plum · Silver",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "rajmahal-ivory",
+      "name": "Rajmahal Ivory",
+      "category": "bridal",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/bridal-ivory-velvet.webp"
+      ],
+      "line": "Ivory raw silk, red velvet dupatta, tasselled off-shoulder blouse.",
+      "description": "",
+      "fabric": "Raw silk & velvet",
+      "work": "Zardozi, dabka, kundan",
+      "palette": "Ivory · Sindoor red · Gold",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "panna-zari",
+      "name": "Panna Zari",
+      "category": "saree",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/saree-teal-zari.webp"
+      ],
+      "line": "Peacock teal georgette with a jewelled zari pallu and pearl latkans.",
+      "description": "",
+      "fabric": "Georgette",
+      "work": "Zari, sequin, pearl",
+      "palette": "Teal · Gold",
+      "sizes": [
+        "Free size"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "mehendi-bagh",
+      "name": "Mehendi Bagh",
+      "category": "lehenga",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-sage-floral.webp"
+      ],
+      "line": "Sage and ivory, embroidered like a garden in bloom.",
+      "description": "",
+      "fabric": "Georgette & net",
+      "work": "Thread, sequin",
+      "palette": "Sage · Ivory",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "swarna-mahal",
+      "name": "Swarna Mahal",
+      "category": "bridal",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-gold-mirror.webp"
+      ],
+      "line": "Head-to-toe antique gold with a veil-length tissue dupatta.",
+      "description": "",
+      "fabric": "Tissue & net",
+      "work": "Zari, cutdana, pearl",
+      "palette": "Antique gold",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "haldi-dhoop",
+      "name": "Haldi Dhoop",
+      "category": "lehenga",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/lehenga-haldi-mirror.webp"
+      ],
+      "line": "Marigold yellow with mirror work, made for the haldi morning.",
+      "description": "",
+      "fabric": "Chanderi & net",
+      "work": "Mirror, gota patti",
+      "palette": "Marigold · Coral",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "kashi-wine",
+      "name": "Kashi Wine",
+      "category": "saree",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/saree-wine-banarasi.webp"
+      ],
+      "line": "Banarasi silk in deep wine with a woven antique-gold pallu.",
+      "description": "",
+      "fabric": "Banarasi silk",
+      "work": "Handwoven zari",
+      "palette": "Wine · Antique gold",
+      "sizes": [
+        "Free size"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "gulnaar",
+      "name": "Gulnaar",
+      "category": "bridal",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/bridal-ivory-rose.webp"
+      ],
+      "line": "White silk blooming with red threadwork roses and a crystal-edged dupatta.",
+      "description": "",
+      "fabric": "Silk & organza",
+      "work": "Resham, crystal, sequin",
+      "palette": "White · Rose red · Silver",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "rani-kanchi",
+      "name": "Rani Kanchi",
+      "category": "saree",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/saree-rani-kanjivaram.webp"
+      ],
+      "line": "Rani pink Kanjivaram with a broad temple border.",
+      "description": "",
+      "fabric": "Kanjivaram silk",
+      "work": "Woven zari border",
+      "palette": "Rani pink · Gold",
+      "sizes": [
+        "Free size"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "laal-dulhan",
+      "name": "Laal Dulhan",
+      "category": "bridal",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/model-maroon.webp"
+      ],
+      "line": "Classic maroon velvet, styled head to toe.",
+      "description": "",
+      "fabric": "Velvet & net",
+      "work": "Zari, zardozi",
+      "palette": "Maroon · Gold",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "Custom fit"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "chandni",
+      "name": "Chandni",
+      "category": "saree",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/saree-ivory-tissue.webp"
+      ],
+      "line": "Ivory tissue organza edged in gota and mukaish, light as moonlight.",
+      "description": "",
+      "fabric": "Tissue organza",
+      "work": "Gota, mukaish",
+      "palette": "Ivory · Pale gold",
+      "sizes": [
+        "Free size"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    },
+    {
+      "id": "hariyali",
+      "name": "Hariyali",
+      "category": "saree",
+      "price": null,
+      "was": null,
+      "images": [
+        "assets/img/saree-emerald-drape.webp"
+      ],
+      "line": "Emerald pre-draped saree with a gold scalloped border that trails.",
+      "description": "",
+      "fabric": "Net & silk",
+      "work": "Zari, cutdana",
+      "palette": "Emerald · Gold",
+      "sizes": [
+        "Free size"
+      ],
+      "status": "order",
+      "concept": true,
+      "hidden": false
+    }
+  ]
+}

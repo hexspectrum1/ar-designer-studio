@@ -1,160 +1,57 @@
 /* AR Designer Studio: interactions & scroll story */
-(() => {
+(async () => {
   "use strict";
-  const AR = window.AR;
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const AR = window.AR, S = window.Store;
+  const { $, $$, esc, waUrl } = S;
+  await S.ready;
+  const byId = S.byId;
   const IMG = (f) => `assets/img/${f}`;
-  const CAT = { lehenga: "Lehenga", bridal: "Bridal Wear", saree: "Saree" };
-  const byId = Object.fromEntries(AR.designs.map((d) => [d.id, d]));
+  const waIcon = S.icon("wa");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const desktop = matchMedia("(min-width: 1024px)");
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
-  const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
-
-  /* ---------- WhatsApp ---------- */
-  const waUrl = (msg) => `https://wa.me/${AR.whatsapp}?text=${encodeURIComponent(msg)}`;
-  const enquiry = (d) => `Hello AR Designer Studio, I'm interested in "${d.name}" (${CAT[d.category]}). Could you share the price and availability, and when I could come in for a trial?`;
-  $$("[data-wa]").forEach((a) => { a.href = waUrl(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
-
-  /* ---------- contact details ---------- */
-  $("#addr").textContent = AR.address;
-  $("#hours").textContent = AR.hours;
-  $("#mapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(AR.mapsQuery)}`;
-  const ig = $("#igLink");
-  if (AR.instagram) ig.href = `https://instagram.com/${AR.instagram}`; else ig.remove();
-  $("#year").textContent = new Date().getFullYear();
-
-  /* ---------- toast ---------- */
-  let tTimer;
-  function toast(msg) {
-    const t = $("#toast");
-    t.textContent = msg;
-    t.classList.add("on");
-    clearTimeout(tTimer);
-    tTimer = setTimeout(() => t.classList.remove("on"), 2200);
-  }
-
   /* ==========================================================
-     Wishlist (saved in this browser)
+     Quick view
      ========================================================== */
-  const KEY = "ar-wishlist";
-  let wish;
-  try { wish = new Set(JSON.parse(localStorage.getItem(KEY) || "[]").filter((id) => byId[id])); } catch { wish = new Set(); }
-  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify([...wish])); } catch { /* private mode */ } };
-
-  function toggleWish(id, force) {
-    const on = force ?? !wish.has(id);
-    if (on) wish.add(id); else wish.delete(id);
-    persist();
-    syncWish();
-    if (on) { const b = $("#wishBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
-    toast(on ? `Saved "${byId[id].name}" to your wishlist` : "Removed from wishlist");
-  }
-  function syncWish() {
-    const n = wish.size, c = $("#wishCount");
-    c.textContent = n;
-    c.classList.toggle("on", n > 0);
-    $$(".tile__save").forEach((b) => {
-      const on = wish.has(b.dataset.id);
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on);
-    });
-    if (modalId) $("#mSave").textContent = wish.has(modalId) ? "Saved ✓ (remove)" : "Save to wishlist";
-    const fw = $("#formWish");
-    fw.hidden = !n;
-    fw.textContent = n ? `Your wishlist (${[...wish].map((id) => byId[id].name).join(", ")}) will be included in the request.` : "";
-    renderDrawer();
-  }
-  function wishMessage() {
-    return "Hello AR Designer Studio, these are the pieces I've saved from your website:\n" +
-      [...wish].map((id, i) => `${i + 1}. ${byId[id].name} (${CAT[byId[id].category]})`).join("\n") +
-      "\nCould you share prices and availability?";
-  }
-  function renderDrawer() {
-    const list = $("#dList");
-    if (!wish.size) {
-      list.innerHTML = '<li class="drawer__empty"><div><b>Nothing saved yet</b>Tap the heart on any design, or swipe right in “Pick your piece”.</div></li>';
-      $("#dSend").hidden = true;
-      return;
-    }
-    $("#dSend").hidden = false;
-    $("#dSend").href = waUrl(wishMessage());
-    list.innerHTML = [...wish].map((id) => {
-      const d = byId[id];
-      return `<li><img src="${IMG(d.img)}" alt="" loading="lazy"><div><b>${esc(d.name)}</b><small>${CAT[d.category]}</small></div><button data-rm="${id}" aria-label="Remove ${esc(d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`;
-    }).join("");
-  }
-  $("#dList").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) toggleWish(b.dataset.rm, false); });
-
-  /* ==========================================================
-     Dialogs (detail modal + wishlist drawer)
-     ========================================================== */
-  let lenis = null;
-  const modal = $("#modal"), drawer = $("#drawer");
-  [modal, drawer].forEach((dlg) => {
-    dlg.setAttribute("data-lenis-prevent", "");
-    dlg.addEventListener("click", (e) => {
-      if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
-    });
-    dlg.addEventListener("close", () => { lenis?.start(); document.documentElement.style.overflow = ""; });
-  });
-  const openDlg = (dlg) => { lenis?.stop(); document.documentElement.style.overflow = "hidden"; dlg.showModal(); };
-
-  let modalId = null, modalList = AR.designs.map((d) => d.id);
+  const modal = $("#modal");
+  S.setupDialog(modal);
+  let modalId = null, modalList = [];
   function openDesign(id, list) {
+    const d = byId[id];
+    if (!d) return;
     if (list) modalList = list;
     modalId = id;
-    const d = byId[id];
-    $("#mImg").src = IMG(d.img);
-    $("#mImg").alt = `${d.name}, ${CAT[d.category].toLowerCase()} by AR Designer Studio`;
-    $("#mCat").textContent = CAT[d.category];
+    $("#mImg").src = S.img(d);
+    $("#mImg").alt = d.name;
+    $("#mCat").textContent = S.cat(d.category);
     $("#mTitle").textContent = d.name;
     $("#mLine").textContent = d.line;
     $("#mFab").textContent = d.fabric;
     $("#mWork").textContent = d.work;
     $("#mPal").textContent = d.palette;
-    $("#mEnq").href = waUrl(enquiry(d));
-    syncWish();
-    if (!modal.open) openDlg(modal);
+    $("#mPrice").innerHTML = S.priceHTML(d);
+    $("#mShop").href = S.url(d);
+    $("#mEnq").href = waUrl(S.enquiry(d));
+    syncSave();
+    S.openDialog(modal);
   }
-  const step = (dir) => {
-    const i = modalList.indexOf(modalId);
-    openDesign(modalList[(i + dir + modalList.length) % modalList.length]);
-  };
+  const syncSave = () => { if (modalId) $("#mSave").textContent = S.wish.has(modalId) ? "Saved ✓ (remove)" : "Save to wishlist"; };
+  const step = (dir) => openDesign(modalList[(modalList.indexOf(modalId) + dir + modalList.length) % modalList.length]);
   $("#mPrev").onclick = () => step(-1);
   $("#mNext").onclick = () => step(1);
-  $("#mSave").onclick = () => toggleWish(modalId);
+  $("#mSave").onclick = () => S.toggleWish(modalId);
   modal.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
-  $("#wishBtn").onclick = () => openDlg(drawer);
-
-  /* ==========================================================
-     Mobile menu
-     ========================================================== */
-  const menu = $("#menu"), menuBtn = $("#menuBtn");
-  function setMenu(open) {
-    menu.hidden = !open;
-    menuBtn.setAttribute("aria-expanded", open);
-    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    document.body.classList.toggle("menu-open", open);
-    $("#nav").classList.remove("is-hidden");
-    if (open) lenis?.stop(); else lenis?.start();
-  }
-  menuBtn.onclick = () => setMenu(menu.hidden);
-  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
 
   /* ==========================================================
      Try the Look: wedding story
      ========================================================== */
+  const story = AR.story.filter((s) => byId[s.design]); // skip looks whose product was removed
   const frames = $("#lookFrames"), chapters = $("#lookChapters"), prog = $("#lookProgress");
-  frames.innerHTML = AR.story.map((s, i) => `<div class="look__frame${i === 0 ? " on" : ""}"><img src="${IMG(byId[s.design].img)}" alt="" ${i ? 'loading="lazy"' : ""}></div>`).join("");
-  prog.innerHTML = AR.story.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
-  chapters.innerHTML = AR.story.map((s, i) => {
+  frames.innerHTML = story.map((s, i) => `<div class="look__frame${i === 0 ? " on" : ""}"><img src="${S.img(byId[s.design])}" alt="" ${i ? 'loading="lazy"' : ""}></div>`).join("");
+  prog.innerHTML = story.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
+  chapters.innerHTML = story.map((s, i) => {
     const d = byId[s.design];
     return `<article class="chapter" data-i="${i}">
-      <figure class="chapter__img"><img src="${IMG(d.img)}" alt="${esc(d.name)}" loading="lazy"></figure>
+      <figure class="chapter__img"><img src="${S.img(d)}" alt="${esc(d.name)}" loading="lazy"></figure>
       <p class="chapter__num">Chapter ${s.chapter} <span class="chapter__ceremony">${esc(s.ceremony)}</span></p>
       <h3>${esc(s.title)}</h3>
       <p class="chapter__name">The look: ${esc(d.name)}</p>
@@ -166,7 +63,7 @@
       </div>
     </article>`;
   }).join("");
-  chapters.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openDesign(b.dataset.open, AR.story.map((s) => s.design)); });
+  chapters.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openDesign(b.dataset.open, story.map((s) => s.design)); });
 
   let lookAt = 0;
   function showChapter(i) {
@@ -186,13 +83,15 @@
      Pick your piece: swipe deck
      ========================================================== */
   const deck = $("#deck");
-  const deckOrder = ["sindoor-shringaar", "neelam-raat", "panna-zari", "sandhya", "gulnaar", "kashi-wine", "moti-gulabi", "swarna-mahal", "rani-kanchi", "champagne-noor", "hariyali", "haldi-dhoop", "chandni", "mehendi-bagh", "rajmahal-ivory", "laal-dulhan"];
+  const DECK_SIZE = 16, DECK_START = 5; // start further in, so the deck and gallery open on different pieces
+  const deckIds = S.products.filter((p) => p.status !== "sold").map((p) => p.id);
+  const deckOrder = [...deckIds.slice(DECK_START), ...deckIds.slice(0, DECK_START)].slice(0, DECK_SIZE);
   let deckAt = 0, liked = [];
 
   function cardHTML(d) {
-    return `<img src="${IMG(d.img)}" alt="${esc(d.name)}" draggable="false" loading="lazy">
+    return `<img src="${S.img(d)}" alt="${esc(d.name)}" draggable="false" loading="lazy">
       <span class="card__stamp card__stamp--yes">Saved</span><span class="card__stamp card__stamp--no">Pass</span>
-      <div class="card__txt"><small>${CAT[d.category]}</small><h3>${esc(d.name)}</h3><p>${esc(d.line)}</p></div>`;
+      <div class="card__txt"><small>${esc(S.cat(d.category))}</small><h3>${esc(d.name)}</h3><p>${esc(d.line)}</p></div>`;
   }
   function renderDeck() {
     deck.innerHTML = "";
@@ -202,7 +101,7 @@
     if (!left) {
       deck.innerHTML = `<div class="deck__empty"><h3>${liked.length ? `You saved ${liked.length} piece${liked.length > 1 ? "s" : ""}` : "That's the collection"}</h3>
         <p>${liked.length ? "Send your shortlist to the studio and we'll share prices and availability." : "Nothing caught your eye? Start again, or ask the studio for something custom."}</p>
-        ${liked.length ? `<a class="btn btn--wa" href="${waUrl(wishMessage())}" target="_blank" rel="noopener">${waIcon} Send shortlist</a>` : `<a class="btn btn--wa" href="${waUrl("Hello AR Designer Studio, I'd like something custom made.")}" target="_blank" rel="noopener">${waIcon} Ask for custom</a>`}
+        ${liked.length ? `<a class="btn btn--wa" href="${waUrl(S.wishMessage())}" target="_blank" rel="noopener">${waIcon} Send shortlist</a>` : `<a class="btn btn--wa" href="${waUrl("Hello AR Designer Studio, I'd like something custom made.")}" target="_blank" rel="noopener">${waIcon} Ask for custom</a>`}
         <button class="btn btn--ghost-dark" id="deckRestart">Start again</button></div>`;
       $("#deckRestart").onclick = () => { deckAt = 0; liked = []; renderDeck(); };
       return;
@@ -215,7 +114,7 @@
       c.innerHTML = cardHTML(d);
       c.style.transform = `translateY(${k * 16}px) scale(${1 - k * 0.05})`;
       c.style.zIndex = 10 - k;
-      if (k === 0) c.setAttribute("aria-label", `${d.name}, ${CAT[d.category]}`);
+      if (k === 0) c.setAttribute("aria-label", `${d.name}, ${esc(S.cat(d.category))}`);
       else c.setAttribute("aria-hidden", "true");
       deck.append(c);
     }
@@ -226,7 +125,7 @@
     if (!top || top.dataset.gone) return;
     top.dataset.gone = 1;
     const id = top.dataset.id;
-    if (dir > 0) { liked.push(id); if (!wish.has(id)) toggleWish(id, true); }
+    if (dir > 0) { liked.push(id); if (!S.wish.has(id)) S.toggleWish(id, true); }
     top.style.transition = "transform .55s var(--ease), opacity .55s var(--ease)";
     top.style.transform = `translate(${dir * 140}%, -6%) rotate(${dir * 26}deg)`;
     top.style.opacity = 0;
@@ -280,41 +179,30 @@
   });
 
   /* ==========================================================
-     Lehenga designs gallery
+     Lehenga designs gallery (first pieces of each category)
      ========================================================== */
-  const grid = $("#grid");
-  const galleryOrder = ["sindoor-shringaar", "champagne-noor", "neelam-raat", "moti-gulabi", "sandhya", "rajmahal-ivory", "panna-zari", "mehendi-bagh",
-    "swarna-mahal", "haldi-dhoop", "kashi-wine", "gulnaar", "rani-kanchi", "laal-dulhan", "chandni", "hariyali"];
-  grid.innerHTML = galleryOrder.map((id) => {
-    const d = byId[id];
-    return `<article class="tile" data-cat="${d.category}">
-      <img src="${IMG(d.img)}" alt="${esc(d.name)}, ${CAT[d.category].toLowerCase()}" loading="lazy">
-      <button class="tile__open" data-open="${id}" aria-label="View ${esc(d.name)}"></button>
-      <div class="tile__txt"><small>${CAT[d.category]}</small><h3>${esc(d.name)}</h3></div>
-      <button class="tile__save" data-id="${id}" aria-pressed="false" aria-label="Save ${esc(d.name)} to wishlist">${heart}</button>
-    </article>`;
-  }).join("");
-  let currentFilter = "all";
-  const visibleIds = () => $$(".tile:not(.hide) .tile__open", grid).map((b) => b.dataset.open);
-  grid.addEventListener("click", (e) => {
-    const s = e.target.closest(".tile__save");
-    if (s) return toggleWish(s.dataset.id);
-    const o = e.target.closest("[data-open]");
-    if (o) openDesign(o.dataset.open, visibleIds());
-  });
+  const GALLERY_SIZE = 8;
+  const grid = $("#grid"), filters = $("#filters");
+  const cats = S.categories.filter((c) => S.products.some((p) => p.category === c.id));
+  filters.innerHTML = [{ id: "all", many: "All" }, ...cats].map((c) => `<button aria-pressed="${c.id === "all"}" data-f="${esc(c.id)}">${esc(c.many)}</button>`).join("");
+  let shown = [];
   function setFilter(f) {
-    currentFilter = f;
-    $$("#filters button").forEach((b) => b.setAttribute("aria-selected", b.dataset.f === f));
-    $$(".tile", grid).forEach((t, i) => {
-      const show = f === "all" || t.dataset.cat === f;
-      t.classList.toggle("hide", !show);
-      t.classList.remove("enter");
-      if (show) { void t.offsetWidth; t.style.animationDelay = `${(i % 8) * 50}ms`; t.classList.add("enter"); }
-    });
+    $$("button", filters).forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === f));
+    shown = S.products.filter((p) => f === "all" || p.category === f).slice(0, GALLERY_SIZE).map((p) => p.id);
+    grid.innerHTML = shown.map((id, i) => {
+      const d = byId[id];
+      return `<article class="tile enter" style="animation-delay:${i * 50}ms">
+        <img src="${S.img(d)}" alt="${esc(d.name)}" loading="lazy">
+        <button class="tile__open" data-open="${esc(id)}" aria-label="View ${esc(d.name)}"></button>
+        <div class="tile__txt"><small>${esc(S.cat(d.category))}</small><h3>${esc(d.name)}</h3><p>${S.priceHTML(d)}</p></div>
+        <button class="tile__save" data-wish="${esc(id)}" aria-label="Save ${esc(d.name)} to wishlist">${S.icon("heart")}</button>
+      </article>`;
+    }).join("");
+    S.syncWish();
     window.ScrollTrigger?.refresh();
   }
-  $("#filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.f !== currentFilter) setFilter(b.dataset.f); });
-  $$(".col-card[data-filter]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.filter)));
+  filters.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.f); });
+  grid.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) openDesign(o.dataset.open, shown); });
 
   /* ==========================================================
      Atelier steps
@@ -329,34 +217,20 @@
   const form = $("#bookForm"), fDate = $("#fDate");
   const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   fDate.min = todayISO();
-  const setErr = (input, msg) => {
-    const f = input.closest(".field");
-    f.classList.toggle("bad", !!msg);
-    $(".err", f).textContent = msg || "";
-    input.setAttribute("aria-invalid", !!msg);
-  };
-  const rules = {
-    fName: (v) => (v.trim().length < 2 ? "Please enter your name." : /[<>{}]/.test(v) ? "Please use letters only." : ""),
-    fPhone: (v) => (/^[6-9]\d{9}$/.test(v.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "")) ? "" : "Enter a valid 10-digit mobile number."),
+  const formOk = S.bindForm({
+    fName: S.nameRule,
+    fPhone: S.phoneRule,
     fOcc: (v) => (v ? "" : "Please choose an occasion."),
     fDate: (v) => (!v ? "Please pick a date." : v < todayISO() ? "Please choose today or a later date." : ""),
-  };
-  Object.keys(rules).forEach((id) => {
-    const el = $("#" + id);
-    el.addEventListener("blur", () => setErr(el, rules[id](el.value)));
-    el.addEventListener("input", () => el.closest(".field").classList.contains("bad") && setErr(el, rules[id](el.value)));
   });
-  $("#fPhone").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/[^\d ]/g, ""); });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    let first = null;
-    Object.keys(rules).forEach((id) => { const el = $("#" + id), m = rules[id](el.value); setErr(el, m); if (m && !first) first = el; });
-    if (first) { first.focus(); return; }
+    if (!formOk()) return;
     const data = new FormData(form);
     if (data.get("company")) { $("#formDone").hidden = false; return; } // bot trap
-    const clean = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 500);
-    const phone = data.get("phone").replace(/\D/g, "").slice(-10);
+    const { clean } = S;
+    const phone = S.phone(data.get("phone"));
     const date = new Date(data.get("date") + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
     const lines = [
       "New appointment request (website)",
@@ -367,7 +241,7 @@
       `Appointment: ${clean(data.get("mode"))}`,
       `Interested in: ${data.getAll("interest").join(", ") || "Not sure yet"}`,
     ];
-    if (wish.size) lines.push(`Wishlist: ${[...wish].map((id) => byId[id].name).join(", ")}`);
+    if (S.wish.size) lines.push(`Wishlist: ${[...S.wish].map((id) => byId[id].name).join(", ")}`);
     if (clean(data.get("message"))) lines.push(`Note: ${clean(data.get("message"))}`);
     const url = waUrl(lines.join("\n"));
     $("#formRetry").href = url;
@@ -390,7 +264,7 @@
     const overDark = darkSections.some((s) => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
     nav.classList.toggle("is-solid", y > 40 && !overDark);
     nav.classList.toggle("is-dark", y > 40 && overDark);
-    nav.classList.toggle("is-hidden", y > 600 && y > lastY + 4 && menu.hidden);
+    nav.classList.toggle("is-hidden", y > 600 && y > lastY + 4 && $("#menu").hidden);
     if (y < lastY - 4) nav.classList.remove("is-hidden");
     lastY = y;
     const vr = visitSec.getBoundingClientRect();
@@ -403,7 +277,7 @@
     if (!e.isIntersecting) return;
     navLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-50% 0px -50% 0px" });
-  ["collections", "look", "designs", "atelier", "visit"].forEach((id) => linkIO.observe($("#" + id)));
+  ["collections", "look", "atelier", "visit"].forEach((id) => linkIO.observe($("#" + id)));
 
   /* ---------- bridal film: load & play only when visible ---------- */
   const film = $("#filmVideo");
@@ -436,7 +310,15 @@
 
   /* ---------- initial render ---------- */
   renderDeck();
-  syncWish();
+  setFilter("all");
+  function syncAll() {
+    syncSave();
+    const names = [...S.wish].map((id) => byId[id].name).join(", ");
+    $("#formWish").hidden = !S.wish.size;
+    $("#formWish").textContent = names ? `Your wishlist (${names}) will be included in the request.` : "";
+  }
+  document.addEventListener("wish:change", syncAll);
+  syncAll();
 
   /* ==========================================================
      Loader + GSAP scroll story (progressive enhancement)
@@ -452,7 +334,7 @@
     document.body.classList.add("anim");
 
     if (window.Lenis) {
-      lenis = new Lenis({ autoRaf: false, lerp: 0.1 });
+      const lenis = S.lenis = new Lenis({ autoRaf: false, lerp: 0.1 });
       lenis.on("scroll", ST.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
@@ -462,7 +344,6 @@
         const target = $(a.getAttribute("href"));
         if (!target) return;
         e.preventDefault();
-        if (drawer.open) drawer.close();
         lenis.scrollTo(target, { offset: 0, duration: 1.4 });
       });
     }
@@ -502,14 +383,13 @@
     gsap.to(".statement .w", { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: ".statement", start: "top 78%", end: "bottom 45%", scrub: true } });
 
     // generic reveals
-    $$(".house__sign, .collections__head, .look__intro, .pick__copy, .deck-wrap, .designs__head, .visit__info, .form, .foot__top, .atelier .eyebrow, .atelier .h2").forEach((el) => el.setAttribute("data-reveal", ""));
+    $$(".house__sign, .collections__head, .look__intro, .pick__copy, .deck-wrap, .designs__head, .visit__info, .form, .atelier .eyebrow, .atelier .h2").forEach((el) => el.setAttribute("data-reveal", ""));
     ST.batch("[data-reveal]", {
       start: "top 88%",
       onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: "expo.out", overwrite: true }),
     });
-    gsap.from(".tile", { y: 40, opacity: 0, duration: 1, stagger: 0.06, ease: "expo.out", scrollTrigger: { trigger: "#grid", start: "top 85%" } });
 
-    addEventListener("load", () => ST.refresh());
+    if (document.readyState === "complete") ST.refresh(); else addEventListener("load", () => ST.refresh());
   }
   // reveal the page once the hero poster is ready (never wait more than 1.6s)
   const poster = new Image();

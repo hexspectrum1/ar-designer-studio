@@ -1,13 +1,21 @@
 # AR Designer Studio
 
-Website concept for AR Designer Studio: bridal wear, lehengas and sarees.
+Online shop for AR Designer Studio, Jaipur: bridal wear, lehengas and sarees.
+A static site (HTML, CSS, JavaScript) with no build step. Any push to `main` updates the live site.
 
-A static site (HTML, CSS, JavaScript) with no build step.
+## Run it locally
+`python -m http.server 5173` in this folder, then open http://localhost:5173
 
-## Edit content
-Designs, the "Try the Look" story, the atelier steps and the studio's contact details are all in `js/content.js`.
-Images go in `assets/img/`.
+## Add or change products
+Open `admin.html` on the live site and connect with a fine-grained GitHub key limited to this repository (Contents: Read and write). The page explains the steps. Products are stored in `data/products.json` and photos in `assets/products/`.
 
-## Note
-This is a design preview. The images are illustrative concept visuals and will be replaced with the studio's own photographs.
-Legal pages are drafts and must be reviewed by the studio or its lawyer before launch.
+## Edit other content
+Contact details, the "Try the Look" story and the atelier steps are in `js/content.js`. The home page also repeats the address, hours and phone number in `index.html`.
+
+## How orders work
+Orders and appointment requests open WhatsApp with the details filled in. The site stores no customer data and takes no payments.
+
+## Before launch
+- Legal pages are drafts and must be reviewed by the client or their lawyer before launch. Fill in every `[PLACEHOLDER]` in `privacy.html`.
+- Replace concept images with photographs of the real pieces and untick "Photos are design concepts".
+- Add real prices.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout | AR Designer Studio</title>
+<meta name="description" content="Send your order to AR Designer Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EEE3">
+<meta property="og:title" content="Checkout | AR Designer Studio">
+<meta property="og:description" content="Send your order to AR Designer Studio.">
+<meta property="og:image" content="https://hexspectrum1.github.io/ar-designer-studio/assets/img/og-image.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body data-page="checkout">
+<a class="skip" href="#main">Skip to content</a>
+<div id="siteHeader"></div>
+<main id="main" class="page wrap">
+<h1 class="h2">Your <em>order</em></h1>
+<div class="empty" id="coEmpty" hidden><h2>Your bag is empty</h2><p>Add a design first, then come back here to order.</p><a class="btn" href="shop.html">Browse the shop</a></div>
+<div class="co" id="co">
+  <form class="form" id="coForm" novalidate>
+    <h2>Your details</h2>
+    <div class="field"><label for="cName">Full name</label><input id="cName" name="name" autocomplete="name" maxlength="60" required><small class="err" aria-live="polite"></small></div>
+    <div class="field"><label for="cPhone">Mobile number</label><div class="phone"><span>+91</span><input id="cPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required></div><small class="err" aria-live="polite"></small></div>
+    <fieldset class="field"><legend>How would you like to receive it?</legend><div class="chips">
+      <label><input type="radio" name="method" value="Delivery" checked><span>Delivery</span></label>
+      <label><input type="radio" name="method" value="Studio pickup"><span>Collect from the studio</span></label></div></fieldset>
+    <div class="co__addr" id="addr">
+      <div class="field"><label for="cAddr">Address</label><textarea id="cAddr" name="address" rows="2" autocomplete="street-address" maxlength="250"></textarea><small class="err" aria-live="polite"></small></div>
+      <div class="row2">
+        <div class="field"><label for="cCity">City</label><input id="cCity" name="city" autocomplete="address-level2" maxlength="60"><small class="err" aria-live="polite"></small></div>
+        <div class="field"><label for="cPin">PIN code</label><input id="cPin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6"><small class="err" aria-live="polite"></small></div>
+      </div>
+    </div>
+    <div class="field"><label for="cNote">Measurements or notes <i>(optional)</i></label><textarea id="cNote" name="note" rows="3" maxlength="500" placeholder="Date you need it by, colour changes, measurements"></textarea></div>
+    <button class="btn btn--wa btn--block" type="submit">Send order on WhatsApp</button>
+    <p class="form__note">No payment is taken on this website. The studio confirms price, delivery and payment with you on WhatsApp. See our <a href="privacy.html#terms">terms</a>.</p>
+    <div class="form__done" id="coDone" hidden>
+      <h2>Order <span id="coRef"></span> is ready to send</h2>
+      <p>WhatsApp should have opened with your order. Press send there to place it. If it didn't open, <a id="coRetry" href="#" target="_blank" rel="noopener">tap here</a>.</p>
+      <button type="button" class="btn" id="coClear">I've sent it, empty my bag</button>
+      <button type="button" class="btn btn--ghost-dark" id="coEdit">Change my order</button>
+    </div>
+  </form>
+  <aside class="co__sum" aria-label="Order summary"><h2>Summary</h2><ul class="drawer__list" id="coList"></ul><p class="sum" id="coSum"></p></aside>
+</div>
+</main>
+<div id="siteFooter"></div>
+<script src="js/content.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/checkout.js" defer></script>
+</body>
+</html>

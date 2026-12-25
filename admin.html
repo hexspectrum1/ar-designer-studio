@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product manager | AR Designer Studio</title>
+<meta name="description" content="Manage products.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EEE3">
+<meta property="og:title" content="Product manager | AR Designer Studio">
+<meta property="og:description" content="Manage products.">
+<meta property="og:image" content="https://hexspectrum1.github.io/ar-designer-studio/assets/img/og-image.jpg">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body data-page="admin">
+<header class="ad__top"><a class="nav__brand" href="index.html"><img src="assets/img/logo.webp" alt="" width="44" height="44"><span>Product manager</span></a>
+  <p id="who"></p><button class="btn btn--ghost-dark" id="signOut" hidden>Disconnect</button></header>
+<main class="wrap ad" id="main">
+  <section class="ad__gate" id="gate">
+    <h1 class="h2">Manage your <em>shop</em></h1>
+    <p class="sub">Connect with a GitHub access key to add products, change prices and publish. The key stays in this tab and is forgotten when you close it.</p>
+    <form class="form" id="keyForm">
+      <div class="field"><label for="key">GitHub access key</label><input id="key" type="password" autocomplete="off" spellcheck="false" required><small class="err" id="keyErr" aria-live="polite"></small></div>
+      <button class="btn btn--block" type="submit">Connect</button>
+      <button class="btn btn--ghost-dark btn--block" type="button" id="look">Look around without connecting</button>
+    </form>
+    <details><summary>How to get an access key</summary><ol>
+      <li>Sign in to the GitHub account that owns this website and open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a>.</li>
+      <li>Under Repository access choose "Only select repositories" and pick <b>ar-designer-studio</b>.</li>
+      <li>Under Permissions add <b>Contents</b> and set it to <b>Read and write</b>. Leave everything else off.</li>
+      <li>Generate it, copy it, and paste it above. Treat it like a password and never share it in chat.</li></ol></details>
+  </section>
+  <section id="manage" hidden>
+    <div class="ad__bar"><h1>Products</h1><p id="state" role="status"></p><button class="btn btn--ghost-dark" id="add">Add product</button><button class="btn" id="publish">Publish changes</button></div>
+    <ul class="ad__list" id="items"></ul>
+  </section>
+</main>
+<dialog class="ad__edit" id="edit" aria-labelledby="eTitle"><form id="eForm" class="form" novalidate>
+  <h2 id="eTitle"></h2>
+  <div class="field"><label for="eName">Name</label><input id="eName" maxlength="60"><small class="err"></small></div>
+  <div class="row2"><div class="field"><label for="eCat">Category</label><select id="eCat"></select><small class="err"></small></div>
+    <div class="field" id="newCatBox" hidden><label for="eNewCat">New category name</label><input id="eNewCat" maxlength="30"><small class="err"></small></div>
+    <div class="field"><label for="eStatus">Availability</label><select id="eStatus"><option value="order">Made to order</option><option value="stock">Ready to wear</option><option value="sold">Sold out</option></select></div></div>
+  <div class="row2"><div class="field"><label for="ePrice">Price in ₹ <i>(empty = on request)</i></label><input id="ePrice" inputmode="numeric" maxlength="8"><small class="err"></small></div>
+    <div class="field"><label for="eWas">Old price in ₹ <i>(optional)</i></label><input id="eWas" inputmode="numeric" maxlength="8"><small class="err"></small></div></div>
+  <div class="field"><label for="ePhotos">Photos <i>(first one is the cover)</i></label><div class="ad__photos" id="photos"></div><input id="ePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="err"></small></div>
+  <div class="field"><label for="eLine">Short description</label><textarea id="eLine" rows="2" maxlength="180"></textarea><small class="err"></small></div>
+  <div class="field"><label for="eDesc">More details <i>(optional)</i></label><textarea id="eDesc" rows="4" maxlength="1500"></textarea></div>
+  <div class="row2"><div class="field"><label for="eFabric">Fabric</label><input id="eFabric" maxlength="80"></div><div class="field"><label for="eWork">Work</label><input id="eWork" maxlength="80"></div></div>
+  <div class="row2"><div class="field"><label for="ePalette">Colours</label><input id="ePalette" maxlength="80"></div><div class="field"><label for="eSizes">Sizes <i>(separate with commas)</i></label><input id="eSizes" maxlength="120"><small class="err"></small></div></div>
+  <label class="tick"><input type="checkbox" id="eConcept"> Photos are design concepts, not the real piece</label>
+  <label class="tick"><input type="checkbox" id="eHidden"> Hide from the shop</label>
+  <div class="ad__btns"><button class="btn" type="submit">Save product</button><button class="btn btn--ghost-dark" type="button" id="eCancel">Cancel</button><button class="link" type="button" id="eDelete">Delete</button></div>
+</form></dialog>
+<script src="js/github.js" defer></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>

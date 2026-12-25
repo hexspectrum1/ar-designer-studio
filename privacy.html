@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy, Terms & Disclaimer | AR Designer Studio</title>
 <meta name="description" content="Privacy policy, terms and disclaimer for the AR Designer Studio website.">
@@ -9,6 +10,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/shop.css">
 <style>
   .legal{max-width:760px;margin:0 auto;padding:120px var(--gutter) 96px}
   .legal h1{font:400 clamp(44px,7vw,72px)/1 var(--serif);margin-bottom:24px}
@@ -17,36 +19,45 @@
   .legal ul{list-style:disc;padding-left:20px}
   .legal .note{background:var(--ivory-2);border-radius:12px;padding:16px 20px;font-size:14px}
   .legal a{color:var(--wine);text-decoration:underline}
-  .back{position:fixed;top:20px;left:20px;display:flex;align-items:center;gap:10px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-  .back img{width:40px;height:40px;border-radius:50%}
 </style>
 </head>
-<body>
-<a class="back" href="index.html"><img src="assets/img/logo.webp" alt="">Back to site</a>
-<main class="legal">
+<body data-page="legal">
+<a class="skip" href="#main">Skip to content</a>
+<div id="siteHeader"></div>
+<main class="legal" id="main">
   <p class="eyebrow">Legal</p>
   <h1>Privacy, terms &amp; disclaimer</h1>
   <p class="note">Draft for review. These pages are a starting point and must be reviewed by the studio owner or their lawyer before the site goes live. Items in [PLACEHOLDER] brackets need real details.</p>
 
   <h2 id="privacy">Privacy policy</h2>
-  <p>This website is run by [PLACEHOLDER: legal name of business], [PLACEHOLDER: address] ("AR Designer Studio", "we").</p>
-  <p><b>What we collect.</b> This website does not store your data. When you use the appointment form, the wishlist or an enquiry button, your details (name, mobile number, occasion, date, chosen designs and any note) are put into a WhatsApp message on your own device. Nothing is sent to us until you press send in WhatsApp.</p>
-  <p><b>Wishlist.</b> Designs you save are kept only in your own browser (local storage) so they're still there when you come back. You can clear them at any time from the wishlist or your browser settings.</p>
+  <p>This website is run by [PLACEHOLDER: legal name of business], Rahul Tailor ke samne, Lal Dabba Chouraha, Shiv Nagar-2, Murlipura Scheme, Murlipura, Jaipur, Rajasthan 302039 ("AR Designer Studio", "we").</p>
+  <p><b>What we collect.</b> This website does not store your data. When you place an order, use the appointment form, the wishlist or an enquiry button, your details (name, mobile number, delivery address, occasion, date, chosen designs and any note) are put into a WhatsApp message on your own device. Nothing is sent to us until you press send in WhatsApp.</p>
+  <p><b>Wishlist and bag.</b> Designs you save or add to your bag are kept only in your own browser (local storage) so they're still there when you come back. You can clear them at any time from the wishlist or your browser settings.</p>
   <p><b>How we use it.</b> We use the details you send us on WhatsApp only to reply to your enquiry and arrange your appointment. We don't sell or share them for marketing.</p>
-  <p><b>Third parties.</b> WhatsApp (Meta) handles messages under its own privacy policy. Fonts are loaded from Google Fonts. [PLACEHOLDER: list any analytics added later, which should only run after consent.]</p>
-  <p><b>Your rights.</b> Under India's Digital Personal Data Protection Act, 2023 you can ask us to access, correct or erase your personal data. Contact [PLACEHOLDER: email] or WhatsApp +91 83061 23809.</p>
+  <p><b>Third parties.</b> WhatsApp (Meta) handles messages under its own privacy policy. Fonts are loaded from Google Fonts and the map on the home page from Google Maps, so Google receives your IP address. The site is hosted on GitHub Pages. [PLACEHOLDER: list any analytics added later, which should only run after consent.]</p>
+  <p><b>Your rights.</b> Under India's Digital Personal Data Protection Act, 2023 you can ask us to access, correct or erase your personal data. Contact [PLACEHOLDER: email] or WhatsApp +91 63756 45063.</p>
   <p><b>Retention.</b> We keep enquiry chats only as long as needed to serve you. [PLACEHOLDER: retention period]</p>
 
   <h2 id="terms">Terms</h2>
   <ul>
+    <li>An order sent from this website is a request. It becomes an order once the studio accepts it on WhatsApp.</li>
     <li>Designs, prices and timelines are confirmed only in writing by the studio after consultation.</li>
     <li>Made-to-measure and customised pieces: [PLACEHOLDER: advance payment, alteration and cancellation terms].</li>
     <li>All images and content on this site belong to AR Designer Studio and may not be reused without permission.</li>
-    <li>These terms are governed by the laws of India. Courts at [PLACEHOLDER: city] have jurisdiction.</li>
+    <li>These terms are governed by the laws of India. Courts at Jaipur have jurisdiction.</li>
   </ul>
+
+  <h2 id="shipping">Shipping &amp; delivery</h2>
+  <p>Delivery areas, charges and dates are agreed with you on WhatsApp before you pay. [PLACEHOLDER: delivery areas, charges and usual making time]</p>
+
+  <h2 id="returns">Returns &amp; alterations</h2>
+  <p>[PLACEHOLDER: return window, which pieces can be returned, refund time and free alteration period]</p>
 
   <h2 id="disclaimer">Disclaimer</h2>
   <p>Colours may look slightly different on screen than in person. Handwork means small variations between pieces, and those are part of the craft. Some images on this preview site are AI-generated concept visuals that show the studio's style. They will be replaced with photographs of the studio's own pieces.</p>
 </main>
+<div id="siteFooter"></div>
+<script src="js/content.js" defer></script>
+<script src="js/store.js" defer></script>
 </body>
 </html>
