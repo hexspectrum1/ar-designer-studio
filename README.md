@@ -19,3 +19,6 @@ Orders and appointment requests open WhatsApp with the details filled in. The si
 - Legal pages are drafts and must be reviewed by the client or their lawyer before launch. Fill in every `[PLACEHOLDER]` in `privacy.html`.
 - Replace concept images with photographs of the real pieces and untick "Photos are design concepts".
 - Add real prices.
+
+## After changing any CSS or JS
+Run `python tools/stamp.py` before you commit, so visitors get matching files. Products added in `admin.html` do not need this.

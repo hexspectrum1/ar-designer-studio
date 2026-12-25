@@ -321,13 +321,9 @@
   syncAll();
 
   /* ==========================================================
-     Loader + GSAP scroll story (progressive enhancement)
+     GSAP scroll story (progressive enhancement)
      ========================================================== */
-  let started = false;
   function start() {
-    if (started) return;
-    started = true;
-    document.body.classList.add("loaded");
     const gsap = window.gsap, ST = window.ScrollTrigger;
     if (!gsap || !ST || reduced) { document.body.classList.add("no-anim"); return; }
     gsap.registerPlugin(ST);
@@ -391,9 +387,5 @@
 
     if (document.readyState === "complete") ST.refresh(); else addEventListener("load", () => ST.refresh());
   }
-  // reveal the page once the hero poster is ready (never wait more than 1.6s)
-  const poster = new Image();
-  poster.onload = poster.onerror = () => setTimeout(start, reduced ? 0 : 700);
-  poster.src = "assets/video/hero_film-poster.webp";
-  setTimeout(start, 1600);
+  start();
 })();

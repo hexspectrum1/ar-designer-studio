@@ -232,7 +232,7 @@
   };
 
   /* ---------- load products ---------- */
-  S.ready = fetch("data/products.json", { cache: "no-cache" })
+  S.ready = fetch("data/products.json", { cache: "no-cache", signal: AbortSignal.timeout?.(8000) })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => {
       S.categories = d.categories;
